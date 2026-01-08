@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Info</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1c1c1c;
+            color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: #262626;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #e1b12c;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #333;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        li p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Nearby Information</h1>
+        <h2>{{ event.event_name }}</h2>
+        <p><strong>Location:</strong> {{ event.event_location }}</p>
+        <p><strong>Date:</strong> {{ event.event_date }}</p>
+
+        <h3>Places Nearby:</h3>
+        <ul>
+            {% for place in places %}
+            <li>
+                <p><strong>Name:</strong> {{ place.name }}</p>
+                <p><strong>Address:</strong> {{ place.formatted_address }}</p>
+                <p><strong>Rating:</strong> {{ place.rating }}</p>
+            </li>
+            {% empty %}
+            <p>No nearby places found.</p>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+
+</html>
